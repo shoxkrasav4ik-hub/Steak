@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meat$Fire — IGNITE YOUR TASTE | Premium Steakhouse</title>
+
+  <!-- Google Fonts: Cinzel (Luxury Serif) & Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Owl Carousel 2 CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./responsive.css" />
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="90" tabindex="0">
+
+  <!-- Loading Preloader -->
+  <div id="preloader" class="preloader-overlay" aria-hidden="true">
+    <div class="preloader-content text-center">
+      <div class="flame-loader mb-3">
+        <i class="bi bi-fire"></i>
+      </div>
+      <div class="brand-logo-text">MEAT<span>$</span>FIRE</div>
+      <p class="preloader-sub mt-2">IGNITING THE GRILL...</p>
+    </div>
+  </div>
+
+  <!-- Sticky Luxury Navbar -->
+  <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark fixed-top mf-navbar">
+    <div class="container">
+      <a class="navbar-brand mf-brand" href="#home">
+        <i class="bi bi-fire mf-brand-icon"></i>
+        <span>MEAT<strong class="dollar-sign">$</strong>FIRE</span>
+      </a>
+
+      <div class="d-flex align-items-center order-lg-3 gap-2">
+        <button
+          id="openCartBtn"
+          class="btn mf-cart-btn position-relative"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#cartOffcanvas"
+          aria-controls="cartOffcanvas"
+          aria-label="Savatchani ochish"
+        >
+          <i class="bi bi-bag-heart-fill"></i>
+          <span class="d-none d-sm-inline ms-1">Cart</span>
+          <span id="cartCountBadge" class="mf-cart-badge">0</span>
+        </button>
+
+        <button
+          class="navbar-toggler mf-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+          aria-controls="navbarContent"
+          aria-expanded="false"
+          aria-label="Menyuni ochish"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2" id="navbarContent">
+        <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link mf-nav-link active" href="#home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link mf-nav-link" href="#steaks">Our Steaks</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link mf-nav-link" href="#about">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link mf-nav-link" href="#offers">Special Offers</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link mf-nav-link" href="#contact">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="home" class="hero-section d-flex align-items-center position-relative overflow-hidden">
+    <div
+      class="hero-bg-image"
+      style="background-image: url('https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcTQSiP1vSsp4EAPMkFgfz_sPMlwTnE6RnUGe3vDRfd6pIThY-hPVClGDvoR2GWx1tn_Bv0J3VcUJh4NlIo');"
+      role="img"
+      aria-label="Olov ustida pishirilayotgan premium Ribeye steak"
+    ></div>
+    <div class="hero-gradient-overlay"></div>
+    <div class="hero-fire-glow"></div>
+
+    <!-- Canvas.js Ember & Fire Particle Layer -->
+    <div id="heroEmberCanvas" class="ember-canvas-container" aria-hidden="true"></div>
+
+    <div class="container position-relative z-3 py-5">
+      <div class="row justify-content-center text-center">
+        <div class="col-xl-9 col-lg-10">
+          <div class="hero-badge reveal-item mb-3">
+            <i class="bi bi-fire me-2"></i>WOOD-FIRED DRY-AGED STEAKHOUSE
+          </div>
+          <h1 class="hero-title reveal-item">IGNITE YOUR TASTE</h1>
+          <p class="hero-subtitle reveal-item">The Finest Steaks. The Perfect Fire.</p>
+          <p class="hero-desc reveal-item mx-auto">
+            Har bir bo‘lak tanlangan marmar mol go‘shti tabiiy cho‘g‘da mukammal qobiq va shirali ichki qism bilan pishiriladi. Kartoshka fri, maxsus souslar, yangi ko‘katlar va limon garniri bilan birga tortiladi.
+          </p>
+          <div class="hero-cta-group d-flex flex-wrap justify-content-center gap-3 mt-4 reveal-item">
+            <a href="#steaks" class="btn mf-btn-primary btn-lg">
+              <span>Explore Menu</span>
+              <i class="bi bi-arrow-down-right ms-2"></i>
+            </a>
+            <a href="#offers" class="btn mf-btn-outline btn-lg">
+              <i class="bi bi-fire me-2"></i>
+              <span>Order Now</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#steaks" class="scroll-down-indicator" aria-label="Menyuga tushish">
+      <i class="bi bi-chevron-double-down"></i>
+    </a>
+  </header>
+
+  <!-- Featured Steak Carousel (Owl Carousel) -->
+  <section class="featured-carousel-section py-5">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 reveal-item">
+        <div>
+          <span class="section-kicker">CHEF'S SIGNATURE SPOTLIGHT</span>
+          <h2 class="section-title mb-0">Fire &amp; Ember Highlights</h2>
+        </div>
+        <p class="section-lead mb-0 mt-2 mt-md-0">
+          Eng mashhur kesimlarimizni slayderda ko‘ring va bir zumda menyuga o‘ting.
+        </p>
+      </div>
+
+      <div id="signatureSteakCarousel" class="owl-carousel owl-theme mf-carousel reveal-item"></div>
+    </div>
+  </section>
+
+  <!-- Main Steak Menu — 10 Steaks -->
+  <section id="steaks" class="menu-section py-5">
+    <div class="container">
+      <div class="text-center max-w-750 mx-auto mb-4 reveal-item">
+        <span class="section-kicker">10 SIGNATURE CUTS</span>
+        <h2 class="section-title">Our Premium Steaks</h2>
+        <p class="section-lead">
+          O‘zingizga mos o‘lcham (Small, Medium, Large), pishirish darajasi va 5 xil maxsus sousdan birini tanlang.
+        </p>
+      </div>
+
+      <!-- Global Steak Set Info Banner -->
+      <div class="steak-set-banner mb-5 reveal-item">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-8">
+            <div class="d-flex align-items-start gap-3">
+              <div class="set-icon-box flex-shrink-0">
+                <i class="bi bi-award-fill"></i>
+              </div>
+              <div>
+                <h3 class="set-banner-title mb-1">Har bir Steak Set tarkibiga kiradi:</h3>
+                <p class="set-banner-text mb-0">
+                  <strong>French Fries (kartoshka fri)</strong> • <strong>Maxsus steak sousi</strong> • <strong>Yangi ko‘katlar</strong> • <strong>Limon yoki dekorativ garnir</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <span class="sauce-pill-summary">
+              <i class="bi bi-droplet-half me-1"></i>5 Sous: BBQ, Garlic, Pepper, Mushroom, Spicy
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 Steak Cards Container (Populated by script.js) -->
+      <div id="steakMenuGrid" class="row g-4"></div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="about-section py-5 position-relative overflow-hidden">
+    <div class="container py-3">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal-item">
+          <div class="about-collage position-relative">
+            <div class="about-main-img-wrap">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRWajgddEOpa3XVJ1y3CDzlmCwZbg8Xm04mPalnkCliG6C4LYbXCW5hPXUDUkFyvfappC96Nq7lUgj85dU"
+                alt="Meat$Fire premium steakhouse restorani interyeri"
+                class="img-fluid about-main-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="about-secondary-img-wrap">
+              <img
+                src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQZyh6VoPw079-lhpcZPsb4TxjSYvjKLZk9qIPdiaHlgVMAYfaCnfupCVu4Vbn9n8SyiWnrGAJMfdGco7I"
+                alt="Kartoshka fri, sous va garnir bilan tortilgan steak set"
+                class="img-fluid about-secondary-img"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 reveal-item">
+          <span class="section-kicker">OUR PHILOSOPHY</span>
+          <h2 class="section-title">About Meat$Fire</h2>
+          <blockquote class="mf-quote my-4">
+            “At Meat$Fire, we believe great steak is an art. Premium beef, perfect seasoning and the power of fire create an unforgettable experience.”
+          </blockquote>
+          <p class="about-copy">
+            Biz har bir bo‘lak go‘shtni harorat, tutun va vaqt uyg‘unligida tayyorlaymiz. Dengiz tuzi, maydalangan qora murch, rozmarin va sarimsoq yog‘i olov harorati bilan birlashib, haqiqiy steakhouse darajasidagi ta’mni yaratadi.
+          </p>
+
+          <div class="row g-3 mt-2">
+            <div class="col-sm-6">
+              <div class="about-feature-box">
+                <i class="bi bi-flame"></i>
+                <div>
+                  <h4 class="h6 mb-1">Natural Fire Grill</h4>
+                  <p class="small mb-0">Yuqori haroratli tabiiy cho‘g‘da tez va shirali qovurish.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="about-feature-box">
+                <i class="bi bi-stars"></i>
+                <div>
+                  <h4 class="h6 mb-1">Complete Steak Set</h4>
+                  <p class="small mb-0">Fri kartoshka, 5 xil sous, ko‘katlar va limon garniri.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Offers Section -->
+  <section id="offers" class="offers-section py-5">
+    <div class="container py-3">
+      <div class="text-center max-w-750 mx-auto mb-5 reveal-item">
+        <span class="section-kicker">LIMITED FIRE PACKAGES</span>
+        <h2 class="section-title">Special Offers</h2>
+        <p class="section-lead">
+          Do‘stlar, juftliklar va oilaviy kechalar uchun maxsus tayyorlangan to‘plamlar.
+        </p>
+      </div>
+
+      <div id="specialOffersGrid" class="row g-4"></div>
+    </div>
+  </section>
+
+  <!-- Restaurant Statistics Section -->
+  <section id="stats" class="stats-section py-5 position-relative">
+    <div class="stats-ember-glow"></div>
+    <div class="container position-relative z-2 py-2">
+      <div class="row g-4 text-center">
+        <div class="col-6 col-lg-3 reveal-item">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-fire"></i></div>
+            <div class="stat-number" data-target="10" data-suffix="+">0+</div>
+            <div class="stat-label">Premium Steak Varieties</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3 reveal-item">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-droplet-half"></i></div>
+            <div class="stat-number" data-target="5" data-suffix="+">0+</div>
+            <div class="stat-label">Signature Sauces</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3 reveal-item">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-emoji-smile-fill"></i></div>
+            <div class="stat-number" data-target="1000" data-suffix="+">0+</div>
+            <div class="stat-label">Happy Customers</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3 reveal-item">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-shield-check"></i></div>
+            <div class="stat-number" data-target="100" data-suffix="%">0%</div>
+            <div class="stat-label">Fresh Ingredients</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section py-5">
+    <div class="container py-3">
+      <div class="text-center max-w-750 mx-auto mb-5 reveal-item">
+        <span class="section-kicker">VISIT OR RESERVE</span>
+        <h2 class="section-title">Contact Meat$Fire</h2>
+        <p class="section-lead">
+          Stol band qilish yoki maxsus buyurtmalar bo‘yicha biz bilan bog‘laning.
+        </p>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5 reveal-item">
+          <div class="contact-info-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <h3 class="h4 contact-card-heading mb-4">Restoran Ma’lumotlari</h3>
+
+              <div class="contact-item d-flex gap-3 mb-4">
+                <div class="contact-icon-box"><i class="bi bi-telephone-fill"></i></div>
+                <div>
+                  <div class="contact-label">Telefon raqami</div>
+                  <a href="tel:+998901234567" class="contact-value">+998 (90) 123-45-67</a>
+                </div>
+              </div>
+
+              <div class="contact-item d-flex gap-3 mb-4">
+                <div class="contact-icon-box"><i class="bi bi-geo-alt-fill"></i></div>
+                <div>
+                  <div class="contact-label">Manzil</div>
+                  <div class="contact-value">Amir Temur shoh ko‘chasi 108, Yunusobod tumani, Toshkent</div>
+                </div>
+              </div>
+
+              <div class="contact-item d-flex gap-3 mb-4">
+                <div class="contact-icon-box"><i class="bi bi-clock-fill"></i></div>
+                <div>
+                  <div class="contact-label">Ish vaqti</div>
+                  <div class="contact-value">Har kuni: 11:00 – 23:30</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="contact-label mb-2">Ijtimoiy tarmoqlar</div>
+              <div class="social-links d-flex gap-3">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+                  <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Telegram">
+                  <i class="bi bi-telegram"></i>
+                </a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+                  <i class="bi bi-facebook"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7 reveal-item">
+          <div class="map-frame-card h-100">
+            <div class="map-header d-flex justify-content-between align-items-center px-3 py-2">
+              <span class="small fw-semibold"><i class="bi bi-map-fill text-flame me-2"></i>Google Maps — Meat$Fire Location</span>
+              <span class="badge bg-dark border border-secondary text-light">Tashkent</span>
+            </div>
+            <div class="ratio ratio-16x9 map-responsive-box">
+              <iframe
+                title="Meat$Fire Steakhouse Google Maps"
+                src="https://www.google.com/maps?q=Amir+Temur+Avenue+108,+Tashkent,+Uzbekistan&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mf-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-dark-subtle">
+        <div class="col-lg-4">
+          <a class="navbar-brand mf-brand d-inline-flex mb-3" href="#home">
+            <i class="bi bi-fire mf-brand-icon"></i>
+            <span>MEAT<strong class="dollar-sign">$</strong>FIRE</span>
+          </a>
+          <p class="footer-desc mb-0">
+            Premium steakhouse tajribasi: olovli qobiq, mukammal pishirish darajasi, 5 xil sous va to‘liq steak setlar.
+          </p>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <h4 class="footer-heading mb-3">Navigatsiya</h4>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#steaks">Our Steaks</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#offers">Special Offers</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <h4 class="footer-heading mb-3">Bizni Kuzating</h4>
+          <p class="small text-secondary mb-3">Yangi kesimlar va maxsus olovli kechalardan xabardor bo‘ling.</p>
+          <div class="social-links d-flex gap-3">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Telegram">
+              <i class="bi bi-telegram"></i>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+              <i class="bi bi-facebook"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-4 gap-2">
+        <p class="mb-0 small text-secondary">&copy; <span id="currentYear">2026</span> Meat$Fire Steakhouse. Barcha huquqlar himoyalangan.</p>
+        <p class="mb-0 small text-secondary">Crafted with <i class="bi bi-fire text-flame"></i> &amp; Precision</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Offcanvas -->
+  <div
+    class="offcanvas offcanvas-end mf-cart-offcanvas"
+    tabindex="-1"
+    id="cartOffcanvas"
+    aria-labelledby="cartOffcanvasLabel"
+  >
+    <div class="offcanvas-header border-bottom border-secondary-subtle">
+      <h5 class="offcanvas-title d-flex align-items-center gap-2" id="cartOffcanvasLabel">
+        <i class="bi bi-bag-heart-fill text-flame"></i>
+        <span>Your Steak Cart</span>
+      </h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Yopish"></button>
+    </div>
+
+    <div class="offcanvas-body d-flex flex-column justify-content-between p-0">
+      <div id="cartItemsContainer" class="p-3 overflow-auto flex-grow-1"></div>
+
+      <div class="cart-footer-box p-3 border-top border-secondary-subtle">
+        <div class="d-flex justify-content-between align-items-center mb-2 small text-secondary">
+          <span>Set tarkibi:</span>
+          <span>Fri + Sous + Ko‘kat + Limon</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="fw-semibold fs-6">Umumiy narx:</span>
+          <span id="cartTotalPrice" class="cart-total-amount">$0.00</span>
+        </div>
+        <div class="d-grid gap-2">
+          <button id="checkoutBtn" type="button" class="btn mf-btn-primary btn-lg">
+            <i class="bi bi-check2-circle me-2"></i>Checkout
+          </button>
+          <button id="clearCartBtn" type="button" class="btn btn-outline-secondary btn-sm">
+            Savatchani tozalash
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Confirmation Modal -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content mf-modal">
+        <div class="modal-header border-secondary-subtle">
+          <h5 class="modal-title" id="checkoutModalLabel">
+            <i class="bi bi-fire text-flame me-2"></i>Buyurtmani Rasmiylashtirish
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Yopish"></button>
+        </div>
+        <form id="checkoutForm">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="customerName" class="form-label">Ismingiz</label>
+              <input type="text" class="form-control mf-input" id="customerName" required placeholder="Masalan: Jasur Karimov" />
+            </div>
+            <div class="mb-3">
+              <label for="customerPhone" class="form-label">Telefon raqamingiz</label>
+              <input type="tel" class="form-control mf-input" id="customerPhone" required placeholder="+998 90 123 45 67" />
+            </div>
+            <div class="mb-3">
+              <label for="orderType" class="form-label">Buyurtma turi</label>
+              <select id="orderType" class="form-select mf-input">
+                <option value="Dine-in (Restoranda)">Dine-in (Restoranda stol)</option>
+                <option value="Delivery (Yetkazib berish)">Delivery (Yetkazib berish)</option>
+                <option value="Pickup (Olib ketish)">Pickup (Olib ketish)</option>
+              </select>
+            </div>
+            <div class="checkout-summary-box p-3 rounded">
+              <div class="d-flex justify-content-between">
+                <span class="text-secondary">Jami to‘lov:</span>
+                <strong id="modalTotalPrice" class="text-flame fs-5">$0.00</strong>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-secondary-subtle">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Bekor qilish</button>
+            <button type="submit" class="btn mf-btn-primary">Buyurtmani Tasdiqlash</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 start-0 p-3 z-toast">
+    <div id="mfToast" class="toast mf-toast border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex align-items-center">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bi bi-fire text-flame fs-5"></i>
+          <span id="mfToastMessage">Savatchaga qo‘shildi!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Yopish"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery (Required for Owl Carousel & DOM helpers) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Owl Carousel 2 JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+  <!-- Canvas.js Library -->
+  <script src="https://cdn.canvasjs.com/canvasjs.min.js"></script>
+
+  <!-- Application Scripts -->
+  <script src="./script.js"></script>
+  <script src="./animation.js"></script>
+</body>
+</html>
